@@ -327,7 +327,9 @@ if (typeof document !== 'undefined') (function () {
     else if (total < 0.9 * target) {
       warn = 'The plan falls short: it reaches about ' + kcal(total) + ', ' + Math.round(target - total) + ' kcal below your goal of ' + kcal(target) + '. The remaining sessions cannot make up the gap within ' + MIN_M + '–' + MAX_M + ' minutes each (a session hit the cap). Lower the goal or add a session; do not stretch sessions just to hit a number.';
     } else if (total > 1.1 * target) {
-      warn = 'Goal already (almost) reached: the shortest allowed sessions (' + MIN_M + ' min) still total about ' + kcal(total) + '. You can skip the rest.';
+      warn = nDone === 0
+        ? 'Your goal is low for this profile: even the shortest allowed sessions (' + MIN_M + ' min) total about ' + kcal(total) + ', above your goal of ' + kcal(target) + '. Raise the goal or remove a session.'
+        : 'Goal already (almost) reached: the shortest allowed sessions (' + MIN_M + ' min) still total about ' + kcal(total) + '. You can skip the rest.';
     } else msg = 'Plan is within 10 % of your goal.';
     $('sum-msg').textContent = msg;
     var w = $('warn');
