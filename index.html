@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Workout Planner - YBS437 Project 5 prototype</title>
+<style>
+:root{
+  --bg:#F5F7F6; --card:#FFFFFF; --ink:#14211C; --muted:#55655F; --line:#B7C9C2;
+  --brand:#0F6E5F; --brand-ink:#FFFFFF; --tint:#DDE8E4; --warn-bg:#FFF4D6; --warn-ink:#5A4300; --warn-line:#E6C766;
+  --bad-bg:#FBE4E1; --bad-ink:#6B1F16; --bad-line:#E3A39B;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1714; --card:#18231F; --ink:#E8F0EC; --muted:#A9BBB3; --line:#3A4D46;
+    --brand:#3FB9A3; --brand-ink:#06201A; --tint:#223530; --warn-bg:#3A3112; --warn-ink:#F4E3A8; --warn-line:#7A6422;
+    --bad-bg:#3C1E1A; --bad-ink:#F5C9C3; --bad-line:#7A3B33;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:1.35rem;margin:4px 0 2px}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.tag{display:inline-block;background:var(--tint);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:.78rem;margin-bottom:8px}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px;color:var(--ink)}
+input[type=number],select{width:100%;min-height:44px;font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:1rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.btn{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-size:1rem;font-weight:700;cursor:pointer;margin-top:14px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600;margin-top:8px}
+.small-btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.95rem;cursor:pointer}
+.small-btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.err{color:var(--bad-ink);background:var(--bad-bg);border:1px solid var(--bad-line);border-radius:10px;padding:8px 10px;margin-top:10px;font-size:.9rem}
+.note{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:10px;padding:8px 10px;margin:0 0 12px;font-size:.9rem}
+.big{font-size:1.9rem;font-weight:700;line-height:1.1}
+.muted{color:var(--muted)}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.sum div{background:var(--tint);color:var(--ink);border-radius:10px;padding:8px 10px}
+.sum b{display:block;font-size:1.15rem}
+.sess{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.sess .mins{font-size:1.7rem;font-weight:700;white-space:nowrap}
+.sess.done{opacity:.85}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;background:var(--tint);color:var(--ink);margin-left:6px}
+.pill.skip{background:var(--bad-bg);color:var(--bad-ink)}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.changed{color:var(--brand);font-weight:600;font-size:.88rem}
+@media (prefers-color-scheme: dark){.changed{color:#7ED8C6}}
+details{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details p,details li{font-size:.9rem}
+footer{font-size:.8rem;color:var(--muted);margin-top:18px}
+.hidden{display:none}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.chips button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:.95rem;cursor:pointer;line-height:1.2;padding:4px}
+.chips button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.help{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.srow{display:grid;grid-template-columns:78px 1fr 44px;gap:8px;align-items:end;margin-top:8px}
+.srow label{margin:0;align-self:center}
+.x{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:1.1rem;cursor:pointer}
+.x:disabled{opacity:.35;cursor:default}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Prototype · YBS437 Project 5 · Milestone 4</span>
+  <h1>Weekly Workout Planner</h1>
+  <p class="sub">Tell us about yourself, get a week of workouts sized to a calorie-burn target, and see the plan update when you skip a session.</p>
+
+  <div class="note" role="note"><b>Educational tool, not medical advice.</b> The numbers come from a model trained on <b>synthetic</b> (simulated) data. They are estimates, not measurements. Do not use them to decide how much to eat or to push through pain.</div>
+
+  <!-- STEP 1 -->
+  <section id="s1" aria-labelledby="h-profile">
+    <div class="card">
+      <h2 id="h-profile">1 · Your profile</h2>
+      <div class="row">
+        <div><label for="age">Age (18–65)</label><input id="age" type="number" inputmode="numeric" min="18" max="65" value="30"></div>
+        <div><label for="weight">Weight, kg</label><input id="weight" type="number" inputmode="decimal" min="35" max="200" step="0.5" value="70"></div>
+      </div>
+      <label id="sex-l">Sex</label>
+      <div class="seg" role="group" aria-labelledby="sex-l">
+        <button type="button" id="sex-female" aria-pressed="true">Female</button>
+        <button type="button" id="sex-male" aria-pressed="false">Male</button>
+      </div>
+      <label for="level">Fitness level</label>
+      <select id="level">
+        <option value="beginner">Beginner (new to regular exercise)</option>
+        <option value="intermediate" selected>Intermediate (exercise most weeks)</option>
+        <option value="advanced">Advanced (trained for years)</option>
+      </select>
+    </div>
+    <div class="card">
+      <h2>2 · Your goal for the week</h2>
+      <p class="sub" style="margin-bottom:8px">How many calories should your workouts burn this week? Pick a level or type your own number (for example from your smartwatch's weekly "active calories").</p>
+      <div class="chips" role="group" aria-label="Goal level">
+        <button type="button" data-v="800">Light<br>800 kcal</button>
+        <button type="button" data-v="1400">Moderate<br>1,400 kcal</button>
+        <button type="button" data-v="2000">Active<br>2,000 kcal</button>
+      </div>
+      <label for="target">Weekly goal (kcal)</label>
+      <input id="target" type="number" inputmode="numeric" min="200" max="4000" step="50" value="1400">
+      <p id="goal-help" class="help"></p>
+    </div>
+    <div class="card">
+      <h2>3 · Your sessions this week</h2>
+      <p class="sub" style="margin-bottom:0">Choose 1 to 7 sessions and a workout type for each. The planner chooses how many minutes.</p>
+      <div id="srows"></div>
+      <button class="small-btn" id="add" type="button" style="width:100%;margin-top:10px">+ Add a session</button>
+      <details style="margin:12px 0 0">
+        <summary>What do the workout types mean?</summary>
+        <ul>
+          <li><b>Cardio:</b> steady endurance work at a moderate pace, such as jogging, cycling, rowing or brisk walking uphill.</li>
+          <li><b>Strength:</b> weights or resistance exercise with rests between sets.</li>
+          <li><b>HIIT:</b> high-intensity interval training, short hard efforts with short rests. Burns the most per minute and varies the most between people.</li>
+          <li><b>Yoga:</b> low-intensity, mostly stretching and balance.</li>
+        </ul>
+        <p>The model treats each type by its typical effort (a "MET" value: 7 for cardio, 5 for strength, 10 for HIIT and 3 for yoga, where 1 is resting). Other sports are not in the model yet; the closest type is only a rough guide.</p>
+      </details>
+      <div id="err" class="err hidden" role="alert"></div>
+      <button class="btn" id="make" type="button">Make my plan</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="s2" class="hidden" aria-labelledby="h-plan">
+    <div class="card">
+      <h2 id="h-plan">Your weekly plan <span id="wk" class="muted" style="font-weight:400"></span></h2>
+      <div class="sum">
+        <div>Target<b id="sum-target"></b></div>
+        <div>Planned total<b id="sum-total"></b></div>
+        <div>Typical error of the total<b id="sum-err"></b></div>
+        <div>Old rule (8 kcal/min) would count<b id="sum-flat"></b></div>
+      </div>
+      <p id="sum-msg" class="muted" style="margin:10px 0 0;font-size:.9rem"></p>
+    </div>
+    <div id="warn" class="note hidden" role="status"></div>
+    <div id="list"></div>
+    <div id="finish" class="card hidden"></div>
+    <div class="card">
+      <button class="btn ghost" id="edit" type="button" style="margin-top:0">Edit profile or sessions</button>
+      <button class="btn ghost" id="reset" type="button">Start over</button>
+    </div>
+  </section>
+
+  <details>
+    <summary>How the numbers are made</summary>
+    <ul>
+      <li><b>AI part:</b> a linear regression model (scikit-learn, trained on 1,200 synthetic sessions) predicts the calories burned in one session from age, sex, weight, fitness level, workout type and minutes. Its coefficients are copied into this page, so it runs in your browser.</li>
+      <li><b>Planner (rules, not AI):</b> for each session, in order, it tries every length from 15 to 90 minutes and picks the one whose predicted burn is closest to what is still needed per remaining session.</li>
+      <li><b>Update:</b> when you mark a session <i>Done</i>, its predicted burn is counted; when you mark it <i>Skipped</i>, it counts nothing. The remaining sessions are re-planned for what is still missing.</li>
+      <li><b>Typical error:</b> on 300 held-out synthetic sessions the model was off by 40 kcal on average (cardio 33, strength 28, yoga 19, HIIT 85). The error of the weekly total is those errors combined (square root of the sum of squares).</li>
+      <li><b>Old rule:</b> the baseline from Milestone 2, a flat 8 kcal per minute for every workout, body and type.</li>
+      <li><b>Limits:</b> the model was trained on simulated adults aged 18–65 and 40–113 kg, with sessions of 15–90 minutes. Ages outside 18–65 are refused. For weight outside 40–113 kg the app still calculates but warns you, because the estimate is less reliable. Real bodies differ. Nothing you type is stored or sent anywhere.</li>
+    </ul>
+  </details>
+
+  <footer>Course prototype for YBS437 Introduction to AI, Piri Reis University. Educational and lifestyle decision support only. No diagnosis, no treatment advice. All calculations happen on this device; this page makes no network requests and stores nothing.</footer>
+</div>
+
+<script>
+/* ============ CORE (no DOM): model + planner ============ */
+var MODEL = {
+  b0: 15.487570904493452,
+  coef: {
+    age: -0.1071237452360837, weight_kg: -0.4665816347768317, session_minutes: -0.9813399306575767,
+    wh_cardio: 7.954479908385757, wh_strength: 6.018409344397348, wh_hiit: 11.045720462118888, wh_yoga: 3.8562889073789153,
+    sex_male: -6.512718018187773,
+    workout_type_hiit: -11.626772701546424, workout_type_strength: -6.37305117655751, workout_type_yoga: 0.9622521815140973,
+    fitness_level_beginner: 46.44039935458314, fitness_level_intermediate: 16.08393343857962
+  }
+};
+var TYPE_MAE = { cardio: 33.28, strength: 28.07, hiit: 84.84, yoga: 18.64 };   /* test-set MAE per workout type, kcal */
+var FLAT_RATE = 8;                      /* Milestone 2 baseline, kcal per minute */
+var MIN_M = 15, MAX_M = 90;
+var TYPES = ['cardio', 'strength', 'hiit', 'yoga'];
+
+function predict(person, type, minutes) {
+  var c = MODEL.coef, wh = person.weight_kg * minutes / 60;
+  var v = MODEL.b0 + c.age * person.age + c.weight_kg * person.weight_kg + c.session_minutes * minutes;
+  v += c['wh_' + type] * wh;
+  if (person.sex === 'male') v += c.sex_male;
+  if (type !== 'cardio') v += c['workout_type_' + type];
+  if (person.fitness_level === 'beginner') v += c.fitness_level_beginner;
+  if (person.fitness_level === 'intermediate') v += c.fitness_level_intermediate;
+  return v;
+}
+function flat(type, minutes) { return FLAT_RATE * minutes; }
+
+/* Greedy planner: types = list of workout types, needTotal = kcal still to burn. Returns minutes per session. */
+function plan(person, types, needTotal) {
+  var mins = [], rem = needTotal;
+  for (var i = 0; i < types.length; i++) {
+    var need = rem / (types.length - i), best = MIN_M, bestD = Infinity;
+    for (var m = MIN_M; m <= MAX_M; m++) {
+      var d = Math.abs(predict(person, types[i], m) - need);
+      if (d < bestD) { bestD = d; best = m; }
+    }
+    mins.push(best);
+    rem -= predict(person, types[i], best);
+  }
+  return mins;
+}
+function weeklyError(types) {            /* errors of independent sessions add in quadrature */
+  var s = 0; types.forEach(function (t) { s += TYPE_MAE[t] * TYPE_MAE[t]; });
+  return Math.sqrt(s);
+}
+if (typeof module !== 'undefined') module.exports = { MODEL: MODEL, predict: predict, plan: plan, flat: flat, weeklyError: weeklyError, TYPE_MAE: TYPE_MAE };
+
+/* ============ INTERFACE ============ */
+if (typeof document !== 'undefined') (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var LABEL = { cardio: 'Cardio', strength: 'Strength', hiit: 'HIIT', yoga: 'Yoga' };
+  var MAX_S = 7, DEFAULT_TYPES = ['cardio', 'strength', 'hiit', 'cardio'];
+  var person = null, target = 0, sessions = [], week = 1, notes = [];     /* session: {type, status:'pending'|'done'|'skipped', mins, prev} */
+  var setupTypes = DEFAULT_TYPES.slice(), sex = 'female';
+
+  function setSex(s) { sex = s; $('sex-female').setAttribute('aria-pressed', s === 'female'); $('sex-male').setAttribute('aria-pressed', s === 'male'); goalHelp(); }
+  $('sex-female').onclick = function () { setSex('female'); };
+  $('sex-male').onclick = function () { setSex('male'); };
+
+  /* goal presets + helper text */
+  function readPerson() {
+    var age = parseFloat($('age').value), w = parseFloat($('weight').value);
+    if (!(age >= 18 && age <= 65) || !(w >= 35 && w <= 200)) return null;
+    return { age: Math.floor(age), sex: sex, weight_kg: w, fitness_level: $('level').value };
+  }
+  function syncChips() {
+    var v = parseFloat($('target').value);
+    [].forEach.call(document.querySelectorAll('.chips button'), function (b) { b.setAttribute('aria-pressed', String(parseFloat(b.dataset.v) === v)); });
+  }
+  function goalHelp() {
+    var p = readPerson(), tg = parseFloat($('target').value), h = $('goal-help');
+    syncChips();
+    if (!p || !(tg > 0)) { h.textContent = ''; return; }
+    var rate = predict(p, 'cardio', 45) / 45;
+    h.textContent = 'At your profile that is about ' + Math.round(tg / rate) + ' minutes of cardio per week. For comparison, the WHO suggests 150–300 minutes of moderate activity per week for adults.';
+  }
+  [].forEach.call(document.querySelectorAll('.chips button'), function (b) { b.onclick = function () { $('target').value = b.dataset.v; goalHelp(); }; });
+  ['age', 'weight', 'target', 'level'].forEach(function (id) { $(id).addEventListener('input', goalHelp); $(id).addEventListener('change', goalHelp); });
+
+  /* session rows */
+  function drawRows() {
+    var box = $('srows'); box.innerHTML = '';
+    setupTypes.forEach(function (t, i) {
+      var row = document.createElement('div'); row.className = 'srow';
+      var lab = document.createElement('label'); lab.textContent = 'Session ' + (i + 1); lab.htmlFor = 'type' + i;
+      var sel = document.createElement('select'); sel.id = 'type' + i;
+      TYPES.forEach(function (x) { var o = document.createElement('option'); o.value = x; o.textContent = LABEL[x]; sel.appendChild(o); });
+      sel.value = t; sel.onchange = function () { setupTypes[i] = sel.value; };
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'x'; rm.textContent = '×'; rm.setAttribute('aria-label', 'Remove session ' + (i + 1));
+      rm.disabled = setupTypes.length === 1; rm.onclick = function () { setupTypes.splice(i, 1); drawRows(); };
+      row.appendChild(lab); row.appendChild(sel); row.appendChild(rm); box.appendChild(row);
+    });
+    $('add').disabled = setupTypes.length >= MAX_S;
+    $('add').style.opacity = setupTypes.length >= MAX_S ? .4 : 1;
+  }
+  $('add').onclick = function () { if (setupTypes.length < MAX_S) { setupTypes.push('cardio'); drawRows(); } };
+
+  function showErr(msg) { var e = $('err'); if (msg) { e.textContent = msg; e.classList.remove('hidden'); } else { e.classList.add('hidden'); } }
+
+  $('make').onclick = function () {
+    var age = parseFloat($('age').value), w = parseFloat($('weight').value), tg = parseFloat($('target').value);
+    if (!(age >= 0)) return showErr('Enter your age.');
+    if (age < 18) return showErr('This tool is for adults (18 or older). The model was not built for or tested on under-18s.');
+    if (age > 65) return showErr('This tool is meant for healthy adults aged 18 to 65, the range the model was trained on. For older adults a doctor or physiotherapist should advise on exercise.');
+    if (Math.floor(age) !== age) return showErr('Age must be a whole number from 18 to 65.');
+    if (!(w >= 35 && w <= 200)) return showErr('Weight must be between 35 and 200 kg.');
+    if (!(tg >= 200 && tg <= 4000)) return showErr('The weekly goal must be between 200 and 4,000 kcal.');
+    showErr('');
+    person = { age: age, sex: sex, weight_kg: w, fitness_level: $('level').value };
+    target = tg; week = 1;
+    notes = [];
+    if (w < 40 || w > 113) notes.push('Weight ' + w + ' kg is outside 40–113 kg, the range of the training data.');
+    if (notes.length) notes.push('The estimates are less reliable for you than the typical error shown.');
+    sessions = setupTypes.map(function (t) { return { type: t, status: 'pending', mins: null, prev: null }; });
+    $('s1').classList.add('hidden'); $('s2').classList.remove('hidden');
+    recompute(); window.scrollTo(0, 0);
+  };
+  $('edit').onclick = function () { $('s2').classList.add('hidden'); $('s1').classList.remove('hidden'); window.scrollTo(0, 0); };
+  $('reset').onclick = function () { sessions = []; $('s2').classList.add('hidden'); $('s1').classList.remove('hidden'); window.scrollTo(0, 0); };
+
+  function donePred() { var s = 0; sessions.forEach(function (x) { if (x.status === 'done') s += predict(person, x.type, x.mins); }); return s; }
+  function recompute() {
+    var pend = sessions.filter(function (y) { return y.status === 'pending'; });
+    var mins = plan(person, pend.map(function (y) { return y.type; }), target - donePred());
+    pend.forEach(function (y, k) { y.prev = (y.mins !== null && y.mins !== mins[k]) ? y.mins : null; y.mins = mins[k]; });
+    render();
+  }
+  function setStatus(i, st) {
+    var x = sessions[i];
+    if (st === 'done') x.status = 'done';                         /* freezes the minutes currently shown */
+    else if (st === 'skipped') { x.status = 'skipped'; x.mins = null; }
+    else x.status = 'pending';
+    sessions.forEach(function (y) { y.prev = null; });             /* "updated" hints refer to the last action only */
+    recompute();
+  }
+  function nextWeek() {
+    week += 1;
+    sessions.forEach(function (x) { x.status = 'pending'; x.mins = null; x.prev = null; });
+    recompute(); window.scrollTo(0, 0);
+  }
+  function kcal(v) { return Math.round(Math.max(0, v)).toLocaleString('en-US') + ' kcal'; }
+  function btn(text, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.onclick = fn; return b; }
+
+  function render() {
+    var total = 0, flatTotal = 0, active = [], nDone = 0, nSkip = 0;
+    sessions.forEach(function (x) {
+      if (x.status === 'skipped') { nSkip++; return; }
+      if (x.status === 'done') nDone++;
+      total += predict(person, x.type, x.mins); flatTotal += flat(x.type, x.mins); active.push(x.type);
+    });
+    $('wk').textContent = week > 1 ? '· week ' + week : '';
+    $('sum-target').textContent = kcal(target);
+    $('sum-total').textContent = kcal(total);
+    $('sum-err').textContent = active.length ? '± ' + Math.round(weeklyError(active)) + ' kcal' : '–';
+    $('sum-flat').textContent = kcal(flatTotal);
+
+    var pend = sessions.filter(function (x) { return x.status === 'pending'; });
+    var msg = '', warn = '';
+    if (!active.length) msg = 'All sessions skipped, nothing planned.';
+    else if (!pend.length) msg = 'All sessions are done or skipped.';
+    else if (total < 0.9 * target) {
+      warn = 'The plan falls short: it reaches about ' + kcal(total) + ', ' + Math.round(target - total) + ' kcal below your goal of ' + kcal(target) + '. The remaining sessions cannot make up the gap within ' + MIN_M + '–' + MAX_M + ' minutes each (a session hit the cap). Lower the goal or add a session; do not stretch sessions just to hit a number.';
+    } else if (total > 1.1 * target) {
+      warn = 'Goal already (almost) reached: the shortest allowed sessions (' + MIN_M + ' min) still total about ' + kcal(total) + '. You can skip the rest.';
+    } else msg = 'Plan is within 10 % of your goal.';
+    $('sum-msg').textContent = msg;
+    var w = $('warn');
+    var all = (notes.length ? notes.join(' ') + (warn ? ' ' : '') : '') + warn;
+    if (all) { w.textContent = all; w.classList.remove('hidden'); } else w.classList.add('hidden');
+
+    var list = $('list'); list.innerHTML = '';
+    sessions.forEach(function (x, i) {
+      var card = document.createElement('div'); card.className = 'card sess' + (x.status !== 'pending' ? ' done' : '');
+      var left = document.createElement('div'); left.style.flex = '1';
+      var pill = x.status === 'done' ? '<span class="pill">done</span>' : x.status === 'skipped' ? '<span class="pill skip">skipped</span>' : '';
+      var html = '<div><b>Session ' + (i + 1) + ' · ' + LABEL[x.type] + '</b>' + pill + '</div>';
+      if (x.status !== 'skipped') {
+        var p = predict(person, x.type, x.mins);
+        html += '<div>Estimated burn <b>' + kcal(p) + '</b> <span class="muted">(typically ± ' + Math.round(TYPE_MAE[x.type]) + ')</span></div>';
+        html += '<div class="muted" style="font-size:.85rem">Old rule would say ' + kcal(flat(x.type, x.mins)) + '</div>';
+        if (x.status === 'pending' && x.prev) html += '<div class="changed">Updated: was ' + x.prev + ' min</div>';
+      } else html += '<div class="muted">Not counted in the week.</div>';
+      left.innerHTML = html;
+      var right = document.createElement('div'); right.style.textAlign = 'right';
+      right.innerHTML = x.status !== 'skipped' ? '<div class="mins">' + x.mins + ' min</div>' : '<div class="mins muted">–</div>';
+      var act = document.createElement('div'); act.className = 'actions';
+      if (x.status === 'pending') {
+        act.appendChild(btn('Done', 'small-btn primary', function () { setStatus(i, 'done'); }));
+        act.appendChild(btn('Skip', 'small-btn', function () { setStatus(i, 'skipped'); }));
+      } else act.appendChild(btn('Undo', 'small-btn', function () { setStatus(i, 'pending'); }));
+      left.appendChild(act);
+      card.appendChild(left); card.appendChild(right); list.appendChild(card);
+    });
+
+    var fin = $('finish');
+    if (!pend.length && sessions.length) {
+      var diff = Math.round(total - target);
+      fin.innerHTML = '<h2>Week ' + week + ' finished</h2><p style="margin:0 0 6px">' + nDone + ' done, ' + nSkip + ' skipped. Estimated burn <b>' + kcal(total) + '</b> against a goal of ' + kcal(target) + ' (' + (diff >= 0 ? '+' : '') + diff + ' kcal). Typical error of the total: ± ' + (active.length ? Math.round(weeklyError(active)) : 0) + ' kcal.</p><p class="help" style="margin:0">These are model estimates, not measurements. If you wear a watch, compare it with this number.</p>';
+      var nb = btn('Plan next week (same profile, same sessions)', 'btn', nextWeek); fin.appendChild(nb);
+      fin.classList.remove('hidden');
+    } else fin.classList.add('hidden');
+  }
+
+  drawRows(); goalHelp();
+  if (typeof window !== 'undefined') window.__app = { predict: predict, plan: plan };
+})();
+</script>
+</body>
+</html>
