@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weekly Workout Planner - YBS437 Project 5 prototype</title>
+<title>Weekly Wellness Planner - YBS437 Project 5</title>
 <style>
+
 :root{
   --bg:#F5F7F6; --card:#FFFFFF; --ink:#14211C; --muted:#55655F; --line:#B7C9C2;
   --brand:#0F6E5F; --brand-ink:#FFFFFF; --tint:#DDE8E4; --warn-bg:#FFF4D6; --warn-ink:#5A4300; --warn-line:#E6C766;
@@ -64,29 +65,59 @@ footer{font-size:.8rem;color:var(--muted);margin-top:18px}
 .srow label{margin:0;align-self:center}
 .x{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:1.1rem;cursor:pointer}
 .x:disabled{opacity:.35;cursor:default}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.tabs button{min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips2 button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font-size:.92rem;cursor:pointer;padding:4px 14px}
+.chips2 button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.chips4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.chips4 button{min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:.95rem;cursor:pointer;line-height:1.2;padding:4px}
+.chips4 button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.daybar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 10px}
+.daybar button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:.85rem;cursor:pointer;padding:0}
+.daybar button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+ul.checks{margin:8px 0 0;padding-left:18px;font-size:.88rem}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="tag">Prototype · YBS437 Project 5 · Milestone 4</span>
-  <h1>Weekly Workout Planner</h1>
-  <p class="sub">Tell us about yourself, get a week of workouts sized to a calorie-burn target, and see the plan update when you skip a session.</p>
+  <span class="tag">Prototype · YBS437 Project 5 · Final version</span>
+  <h1>Weekly Wellness Planner</h1>
+  <p class="sub">A week of workouts sized to a calorie-burn goal, and a week of meals sized to your daily energy need. Both update when you give feedback.</p>
 
-  <div class="note" role="note"><b>Educational tool, not medical advice.</b> The numbers come from a model trained on <b>synthetic</b> (simulated) data. They are estimates, not measurements. Do not use them to decide how much to eat or to push through pain.</div>
+  <div class="note" role="note"><b>Educational tool, not medical advice.</b> It does not diagnose anything and does not replace a doctor or dietitian. Workout numbers come from a model trained on <b>synthetic</b> (simulated) data. Meal values are rounded approximations from our own small catalogue. Both are estimates.</div>
 
-  <!-- STEP 1 -->
-  <section id="s1" aria-labelledby="h-profile">
+  <div class="card">
+    <h2 id="h-profile">Your profile</h2>
+    <div class="row">
+      <div><label for="age">Age (18–65)</label><input id="age" type="number" inputmode="numeric" min="18" max="65" value="30"></div>
+      <div><label for="weight">Weight, kg</label><input id="weight" type="number" inputmode="decimal" min="35" max="200" step="0.5" value="70"></div>
+    </div>
+    <div class="row">
+      <div><label for="height">Height, cm (meals)</label><input id="height" type="number" inputmode="numeric" min="120" max="230" value="168"></div>
+      <div><label id="sex-l">Sex</label>
+        <div class="seg" role="group" aria-labelledby="sex-l">
+          <button type="button" id="sex-female" aria-pressed="true">Female</button>
+          <button type="button" id="sex-male" aria-pressed="false">Male</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" id="tab-w" role="tab" aria-selected="true">Workouts</button>
+    <button type="button" id="tab-n" role="tab" aria-selected="false">Meals</button>
+  </div>
+
+  <!-- ================= WORKOUTS ================= -->
+  <div id="pane-w">
+  <section id="s1" aria-labelledby="h-fit">
     <div class="card">
-      <h2 id="h-profile">1 · Your profile</h2>
-      <div class="row">
-        <div><label for="age">Age (18–65)</label><input id="age" type="number" inputmode="numeric" min="18" max="65" value="30"></div>
-        <div><label for="weight">Weight, kg</label><input id="weight" type="number" inputmode="decimal" min="35" max="200" step="0.5" value="70"></div>
-      </div>
-      <label id="sex-l">Sex</label>
-      <div class="seg" role="group" aria-labelledby="sex-l">
-        <button type="button" id="sex-female" aria-pressed="true">Female</button>
-        <button type="button" id="sex-male" aria-pressed="false">Male</button>
-      </div>
+      <h2 id="h-fit">1 · Your fitness level</h2>
       <label for="level">Fitness level</label>
       <select id="level">
         <option value="beginner">Beginner (new to regular exercise)</option>
@@ -122,14 +153,13 @@ footer{font-size:.8rem;color:var(--muted);margin-top:18px}
         <p>The model treats each type by its typical effort (a "MET" value: 7 for cardio, 5 for strength, 10 for HIIT and 3 for yoga, where 1 is resting). Other sports are not in the model yet; the closest type is only a rough guide.</p>
       </details>
       <div id="err" class="err hidden" role="alert"></div>
-      <button class="btn" id="make" type="button">Make my plan</button>
+      <button class="btn" id="make" type="button">Make my workout plan</button>
     </div>
   </section>
 
-  <!-- STEP 2 -->
   <section id="s2" class="hidden" aria-labelledby="h-plan">
     <div class="card">
-      <h2 id="h-plan">Your weekly plan <span id="wk" class="muted" style="font-weight:400"></span></h2>
+      <h2 id="h-plan">Your weekly workout plan <span id="wk" class="muted" style="font-weight:400"></span></h2>
       <div class="sum">
         <div>Target<b id="sum-target"></b></div>
         <div>Planned total<b id="sum-total"></b></div>
@@ -142,20 +172,103 @@ footer{font-size:.8rem;color:var(--muted);margin-top:18px}
     <div id="list"></div>
     <div id="finish" class="card hidden"></div>
     <div class="card">
-      <button class="btn ghost" id="edit" type="button" style="margin-top:0">Edit profile or sessions</button>
+      <button class="btn ghost" id="edit" type="button" style="margin-top:0">Edit fitness level, goal or sessions</button>
       <button class="btn ghost" id="reset" type="button">Start over</button>
     </div>
   </section>
+  </div>
+
+  <!-- ================= MEALS ================= -->
+  <div id="pane-n" class="hidden">
+  <section id="n1" aria-labelledby="h-ngoal">
+    <div class="card">
+      <h2 id="h-ngoal">1 · Your goal</h2>
+      <div class="chips4" id="goal-chips" role="group" aria-label="Weight goal">
+        <button type="button" data-v="maintain" aria-pressed="true">Maintain weight</button>
+        <button type="button" data-v="lose_slow" aria-pressed="false">Lose slowly<br><span style="font-size:.8rem">300 kcal/day less</span></button>
+        <button type="button" data-v="lose" aria-pressed="false">Lose<br><span style="font-size:.8rem">500 kcal/day less</span></button>
+        <button type="button" data-v="gain" aria-pressed="false">Gain<br><span style="font-size:.8rem">250 kcal/day more</span></button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>2 · Diet and foods to avoid</h2>
+      <label id="diet-l">Diet</label>
+      <div class="chips2" id="diet-chips" role="group" aria-labelledby="diet-l">
+        <button type="button" data-v="any" aria-pressed="true">Anything</button>
+        <button type="button" data-v="veg" aria-pressed="false">Vegetarian</button>
+        <button type="button" data-v="vegan" aria-pressed="false">Vegan</button>
+      </div>
+      <label id="excl-l">Leave out (allergy or intolerance)</label>
+      <div class="chips2" id="excl-chips" role="group" aria-labelledby="excl-l">
+        <button type="button" data-v="gluten" aria-pressed="false">Gluten</button>
+        <button type="button" data-v="lactose" aria-pressed="false">Lactose / dairy</button>
+        <button type="button" data-v="nuts" aria-pressed="false">Nuts</button>
+        <button type="button" data-v="egg" aria-pressed="false">Eggs</button>
+      </div>
+      <p class="help">Every meal in your plan is checked against these. Our labels are conservative and not a substitute for reading real food labels if you have a severe allergy.</p>
+    </div>
+    <div class="card">
+      <h2>3 · What do you like? <span class="muted" style="font-weight:400">(optional)</span></h2>
+      <div class="chips2" id="taste-chips" role="group" aria-label="Tastes"></div>
+      <p class="help">Pick two or three for the best matches. Meals that fit your picks rank higher, and you can tap 👍 or 👎 on a meal later.</p>
+    </div>
+    <div class="card">
+      <h2>4 · Energy</h2>
+      <label class="chk" for="use-workout"><input type="checkbox" id="use-workout"><span>Add half of my workout plan's burn to my food target</span></label>
+      <p id="wk-help" class="help" style="margin-top:0"></p>
+      <details style="margin:12px 0 0">
+        <summary>Set my own daily target (optional)</summary>
+        <label for="custom">Daily target, kcal</label>
+        <input id="custom" type="number" inputmode="numeric" min="0" max="6000" step="10" placeholder="Leave empty to calculate it">
+        <p class="help">The tool refuses targets that are unsafe, for example far below your need.</p>
+      </details>
+      <details style="margin:12px 0 0">
+        <summary>Health situation (optional)</summary>
+        <p class="help" style="margin-top:0">Tick anything that applies. Some of these mean a doctor or dietitian should plan your meals, so the tool will not make a plan. Nothing is stored or sent anywhere.</p>
+        <label class="chk" for="f-pregnant"><input type="checkbox" id="f-pregnant"><span>Pregnant or breastfeeding</span></label>
+        <label class="chk" for="f-diabetes"><input type="checkbox" id="f-diabetes"><span>Diabetes</span></label>
+        <label class="chk" for="f-kidney"><input type="checkbox" id="f-kidney"><span>Kidney disease</span></label>
+        <label class="chk" for="f-ed"><input type="checkbox" id="f-ed"><span>History of an eating disorder</span></label>
+        <label class="chk" for="f-hypo"><input type="checkbox" id="f-hypo"><span>Low blood sugar (hypoglycemia)</span></label>
+        <label class="chk" for="f-thyroid"><input type="checkbox" id="f-thyroid"><span>Thyroid condition</span></label>
+      </details>
+      <div id="n-err" class="err hidden" role="alert"></div>
+      <button class="btn" id="n-make" type="button">Make my meal plan</button>
+    </div>
+  </section>
+
+  <section id="n2" class="hidden" aria-labelledby="h-nplan">
+    <div class="card">
+      <h2 id="h-nplan">Your weekly meal plan</h2>
+      <div class="sum">
+        <div>Daily target<b id="n-target"></b></div>
+        <div>Plan average<b id="n-avg"></b></div>
+        <div style="grid-column:1 / span 2">Average protein<b id="n-prot"></b></div>
+      </div>
+      <p id="n-how" class="muted" style="margin:10px 0 0;font-size:.88rem"></p>
+      <ul id="n-checks" class="checks"></ul>
+    </div>
+    <div id="n-warn" class="note hidden" role="status"></div>
+    <div id="n-msg" class="note hidden" role="status"></div>
+    <div id="daybar" class="daybar" role="group" aria-label="Day"></div>
+    <p id="n-day" class="muted" style="margin:0 0 8px;font-size:.88rem"></p>
+    <div id="meals"></div>
+    <div class="card">
+      <button class="btn ghost" id="n-edit" type="button" style="margin-top:0">Edit goal, diet or tastes</button>
+      <button class="btn ghost" id="n-reset" type="button">Start over</button>
+    </div>
+  </section>
+  </div>
 
   <details>
     <summary>How the numbers are made</summary>
     <ul>
-      <li><b>AI part:</b> a linear regression model (scikit-learn, trained on 1,200 synthetic sessions) predicts the calories burned in one session from age, sex, weight, fitness level, workout type and minutes. Its coefficients are copied into this page, so it runs in your browser.</li>
-      <li><b>Planner (rules, not AI):</b> for each session, in order, it tries every length from 15 to 90 minutes and picks the one whose predicted burn is closest to what is still needed per remaining session.</li>
-      <li><b>Update:</b> when you mark a session <i>Done</i>, its predicted burn is counted; when you mark it <i>Skipped</i>, it counts nothing. The remaining sessions are re-planned for what is still missing.</li>
-      <li><b>Typical error:</b> on 300 held-out synthetic sessions the model was off by 40 kcal on average (cardio 33, strength 28, yoga 19, HIIT 85). The error of the weekly total is those errors combined (square root of the sum of squares).</li>
-      <li><b>Old rule:</b> the baseline from Milestone 2, a flat 8 kcal per minute for every workout, body and type.</li>
-      <li><b>Limits:</b> the model was trained on simulated adults aged 18–65 and 40–113 kg, with sessions of 15–90 minutes. Ages outside 18–65 are refused. For weight outside 40–113 kg the app still calculates but warns you, because the estimate is less reliable. Real bodies differ. Nothing you type is stored or sent anywhere.</li>
+      <li><b>Workout calories (AI, machine learning):</b> a linear regression (scikit-learn, trained on 1,200 synthetic sessions) predicts the calories burned in one session from age, sex, weight, fitness level, workout type and minutes. Its coefficients are copied into this page, so it runs in your browser. On 300 held-out synthetic sessions it was off by 40 kcal on average (cardio 33, strength 28, yoga 19, HIIT 85).</li>
+      <li><b>Workout planner (rules):</b> for each session, in order, it tries every length from 15 to 90 minutes and picks the one closest to what is still needed. Done and Skip re-plan the remaining sessions.</li>
+      <li><b>Daily energy target (published formula):</b> resting need from the Mifflin-St Jeor equation, times 1.2 for everyday movement, plus half of your planned workout burn, plus or minus your goal (−300, −500 or +250). It is never below 1,200 kcal (women) or 1,500 kcal (men).</li>
+      <li><b>Meal recommendation (content-based similarity):</b> each of our 50 meals has tags (cuisine, main ingredient, character). Your picks (weight 1) and your 👍 / 👎 (a small push of 0.25 up or down) build a taste profile; meals are ranked by cosine similarity to it, with a penalty for unbalanced meals and for repeats, then each portion is sized (0.5–2×) to fit its share of your daily target: breakfast 25 %, lunch 30 %, snack 10 %, dinner 35 %.</li>
+      <li><b>Safety rules (not machine learning):</b> fixed rules block a plan for under-18s, over-65s, pregnancy or breastfeeding, diabetes, kidney disease, an eating-disorder history, a very low body mass index, a weight-loss goal when underweight, and targets that are too low or lose weight too fast. Other situations show a warning.</li>
+      <li><b>Limits:</b> food values are rounded approximations; the catalogue is small (50 meals); the workout model was trained on simulated adults aged 18–65 and 40–113 kg; real bodies differ. Nothing you type is stored or sent anywhere.</li>
     </ul>
   </details>
 
@@ -209,7 +322,145 @@ function weeklyError(types) {            /* errors of independent sessions add i
   var s = 0; types.forEach(function (t) { s += TYPE_MAE[t] * TYPE_MAE[t]; });
   return Math.sqrt(s);
 }
-if (typeof module !== 'undefined') module.exports = { MODEL: MODEL, predict: predict, plan: plan, flat: flat, weeklyError: weeklyError, TYPE_MAE: TYPE_MAE };
+var __wexports = { MODEL: MODEL, predict: predict, plan: plan, flat: flat, weeklyError: weeklyError, TYPE_MAE: TYPE_MAE };
+
+
+/* ============ NUTRITION CORE (no DOM): catalogue, energy target, safety rules, content-based planner ============ */
+var CATALOGUE = {"tags":["turkish","mediterranean","international","egg","legume","poultry","fish","redmeat","dairy","nuts_seeds","grain","fruit","vegetable","hearty","light","spicy","sweet","warm","cold"],"meals":[{"id":"B01","name":"Menemen (eggs, tomato, pepper) with whole-wheat bread","slot":"breakfast","kcal":420,"protein_g":19,"carb_g":34,"fat_g":23,"diet":"veg","contains":["gluten","egg"],"tags":["egg","vegetable","grain","turkish","warm","spicy"]},{"id":"B02","name":"Overnight oats with banana and walnuts","slot":"breakfast","kcal":440,"protein_g":14,"carb_g":58,"fat_g":17,"diet":"veg","contains":["gluten","lactose","nuts"],"tags":["grain","fruit","nuts_seeds","dairy","sweet","cold","international"]},{"id":"B03","name":"Greek yogurt with honey and berries","slot":"breakfast","kcal":250,"protein_g":17,"carb_g":32,"fat_g":6,"diet":"veg","contains":["lactose"],"tags":["dairy","fruit","sweet","cold","light","mediterranean"]},{"id":"B04","name":"Avocado and tomato on whole-grain toast","slot":"breakfast","kcal":340,"protein_g":9,"carb_g":38,"fat_g":17,"diet":"vegan","contains":["gluten"],"tags":["vegetable","grain","light","mediterranean"]},{"id":"B05","name":"Scrambled eggs with spinach and feta","slot":"breakfast","kcal":345,"protein_g":22,"carb_g":6,"fat_g":26,"diet":"veg","contains":["egg","lactose"],"tags":["egg","dairy","vegetable","warm","mediterranean"]},{"id":"B06","name":"Peanut butter and banana toast","slot":"breakfast","kcal":405,"protein_g":13,"carb_g":52,"fat_g":16,"diet":"vegan","contains":["gluten","nuts"],"tags":["nuts_seeds","fruit","grain","sweet","international"]},{"id":"B07","name":"Turkish breakfast plate (cheese, olives, egg, vegetables, bread)","slot":"breakfast","kcal":475,"protein_g":22,"carb_g":34,"fat_g":28,"diet":"veg","contains":["gluten","lactose","egg"],"tags":["turkish","egg","dairy","vegetable","grain","cold","hearty"]},{"id":"B08","name":"Chia pudding with almond milk and mango","slot":"breakfast","kcal":295,"protein_g":8,"carb_g":36,"fat_g":13,"diet":"vegan","contains":["nuts"],"tags":["fruit","nuts_seeds","sweet","cold","light"]},{"id":"B09","name":"Vegetable omelette","slot":"breakfast","kcal":300,"protein_g":20,"carb_g":8,"fat_g":21,"diet":"veg","contains":["egg"],"tags":["egg","vegetable","warm","international","light"]},{"id":"B10","name":"Oatmeal with apple and cinnamon","slot":"breakfast","kcal":315,"protein_g":9,"carb_g":58,"fat_g":5,"diet":"vegan","contains":["gluten"],"tags":["grain","fruit","sweet","warm","light"]},{"id":"B11","name":"Cottage cheese with cucumber and whole-grain crackers","slot":"breakfast","kcal":265,"protein_g":20,"carb_g":24,"fat_g":10,"diet":"veg","contains":["gluten","lactose"],"tags":["dairy","vegetable","grain","light","cold"]},{"id":"B12","name":"Spinach and cheese gozleme","slot":"breakfast","kcal":515,"protein_g":15,"carb_g":60,"fat_g":24,"diet":"veg","contains":["gluten","lactose"],"tags":["turkish","dairy","vegetable","grain","warm","hearty"]},{"id":"B13","name":"Tofu scramble with peppers","slot":"breakfast","kcal":275,"protein_g":20,"carb_g":8,"fat_g":18,"diet":"vegan","contains":[],"tags":["legume","vegetable","warm","spicy","international"]},{"id":"B14","name":"Fruit and pumpkin-seed bowl","slot":"breakfast","kcal":265,"protein_g":6,"carb_g":42,"fat_g":8,"diet":"vegan","contains":[],"tags":["fruit","nuts_seeds","sweet","cold","light"]},{"id":"L01","name":"Grilled chicken salad with chickpeas","slot":"lunch","kcal":515,"protein_g":40,"carb_g":30,"fat_g":26,"diet":"omni","contains":[],"tags":["poultry","legume","vegetable","mediterranean","cold","light"]},{"id":"L02","name":"Lentil soup with whole-wheat bread","slot":"lunch","kcal":425,"protein_g":22,"carb_g":62,"fat_g":10,"diet":"vegan","contains":["gluten"],"tags":["legume","grain","turkish","warm","light"]},{"id":"L03","name":"Bulgur pilaf with chickpeas and vegetables","slot":"lunch","kcal":550,"protein_g":20,"carb_g":95,"fat_g":10,"diet":"vegan","contains":["gluten"],"tags":["grain","legume","vegetable","turkish","warm","hearty"]},{"id":"L04","name":"Tuna and white bean salad","slot":"lunch","kcal":425,"protein_g":34,"carb_g":32,"fat_g":18,"diet":"omni","contains":[],"tags":["fish","legume","vegetable","mediterranean","cold","light"]},{"id":"L05","name":"Chicken wrap with vegetables and yogurt sauce","slot":"lunch","kcal":550,"protein_g":36,"carb_g":52,"fat_g":22,"diet":"omni","contains":["gluten","lactose"],"tags":["poultry","grain","dairy","vegetable","international","warm"]},{"id":"L06","name":"Olive-oil stuffed peppers with rice","slot":"lunch","kcal":385,"protein_g":7,"carb_g":58,"fat_g":14,"diet":"vegan","contains":[],"tags":["grain","vegetable","turkish","mediterranean","cold","light"]},{"id":"L07","name":"Whole-wheat pasta with tomato sauce and vegetables","slot":"lunch","kcal":520,"protein_g":18,"carb_g":92,"fat_g":9,"diet":"vegan","contains":["gluten"],"tags":["grain","vegetable","international","warm"]},{"id":"L08","name":"Beef and vegetable stew with rice","slot":"lunch","kcal":615,"protein_g":35,"carb_g":60,"fat_g":26,"diet":"omni","contains":[],"tags":["redmeat","vegetable","grain","turkish","warm","hearty"]},{"id":"L09","name":"Quinoa bowl with roasted vegetables and hummus","slot":"lunch","kcal":540,"protein_g":20,"carb_g":70,"fat_g":20,"diet":"vegan","contains":[],"tags":["grain","legume","vegetable","mediterranean","warm","light"]},{"id":"L10","name":"Falafel plate with salad and tahini","slot":"lunch","kcal":600,"protein_g":22,"carb_g":65,"fat_g":28,"diet":"vegan","contains":["gluten"],"tags":["legume","vegetable","mediterranean","spicy","warm","hearty"]},{"id":"L11","name":"Cheese and spinach borek with salad","slot":"lunch","kcal":590,"protein_g":20,"carb_g":55,"fat_g":32,"diet":"veg","contains":["gluten","lactose","egg"],"tags":["dairy","egg","vegetable","grain","turkish","warm","hearty"]},{"id":"L12","name":"Chickpea and tomato stew with rice","slot":"lunch","kcal":545,"protein_g":19,"carb_g":88,"fat_g":13,"diet":"vegan","contains":[],"tags":["legume","grain","turkish","warm","hearty"]},{"id":"D01","name":"Baked salmon with roasted potatoes and broccoli","slot":"dinner","kcal":610,"protein_g":38,"carb_g":42,"fat_g":32,"diet":"omni","contains":[],"tags":["fish","vegetable","mediterranean","warm","hearty"]},{"id":"D02","name":"Chicken stir-fry with vegetables and rice","slot":"dinner","kcal":570,"protein_g":42,"carb_g":65,"fat_g":16,"diet":"omni","contains":["gluten"],"tags":["poultry","vegetable","grain","international","spicy","warm"]},{"id":"D03","name":"Lentil and vegetable curry with rice","slot":"dinner","kcal":575,"protein_g":22,"carb_g":95,"fat_g":12,"diet":"vegan","contains":[],"tags":["legume","vegetable","grain","international","spicy","warm","hearty"]},{"id":"D04","name":"Grilled meatballs (kofte) with bulgur and salad","slot":"dinner","kcal":660,"protein_g":38,"carb_g":60,"fat_g":30,"diet":"omni","contains":["gluten","egg"],"tags":["redmeat","grain","vegetable","turkish","warm","hearty"]},{"id":"D05","name":"Eggplant and lentil bake","slot":"dinner","kcal":455,"protein_g":16,"carb_g":48,"fat_g":22,"diet":"vegan","contains":[],"tags":["vegetable","legume","mediterranean","turkish","warm"]},{"id":"D06","name":"Baked chicken breast with sweet potato and salad","slot":"dinner","kcal":525,"protein_g":45,"carb_g":50,"fat_g":16,"diet":"omni","contains":[],"tags":["poultry","vegetable","light","warm","international"]},{"id":"D07","name":"Spaghetti with tomato-basil sauce and parmesan","slot":"dinner","kcal":630,"protein_g":24,"carb_g":98,"fat_g":16,"diet":"veg","contains":["gluten","lactose"],"tags":["grain","dairy","international","warm","hearty"]},{"id":"D08","name":"Tofu and vegetable stir-fry with rice","slot":"dinner","kcal":510,"protein_g":26,"carb_g":70,"fat_g":14,"diet":"vegan","contains":["gluten"],"tags":["legume","vegetable","grain","international","spicy","warm"]},{"id":"D09","name":"Stuffed zucchini with minced meat and yogurt","slot":"dinner","kcal":510,"protein_g":32,"carb_g":32,"fat_g":28,"diet":"omni","contains":["lactose"],"tags":["redmeat","vegetable","dairy","turkish","warm"]},{"id":"D10","name":"Grilled sea bass with arugula salad","slot":"dinner","kcal":450,"protein_g":42,"carb_g":12,"fat_g":26,"diet":"omni","contains":[],"tags":["fish","vegetable","light","mediterranean","warm"]},{"id":"D11","name":"White bean stew with olive oil and rice","slot":"dinner","kcal":620,"protein_g":28,"carb_g":95,"fat_g":14,"diet":"vegan","contains":[],"tags":["legume","grain","turkish","warm","hearty"]},{"id":"D12","name":"Vegetable pizza on a whole-wheat base","slot":"dinner","kcal":685,"protein_g":28,"carb_g":85,"fat_g":26,"diet":"veg","contains":["gluten","lactose"],"tags":["grain","dairy","vegetable","international","warm","hearty"]},{"id":"S01","name":"Apple with almonds","slot":"snack","kcal":200,"protein_g":5,"carb_g":27,"fat_g":8,"diet":"vegan","contains":["nuts"],"tags":["fruit","nuts_seeds","sweet","cold","light"]},{"id":"S02","name":"Plain yogurt with cinnamon","slot":"snack","kcal":110,"protein_g":8,"carb_g":10,"fat_g":4,"diet":"veg","contains":["lactose"],"tags":["dairy","light","cold","sweet"]},{"id":"S03","name":"Carrot and cucumber sticks with hummus","slot":"snack","kcal":150,"protein_g":6,"carb_g":16,"fat_g":7,"diet":"vegan","contains":[],"tags":["vegetable","legume","light","cold","mediterranean"]},{"id":"S04","name":"Banana with dried apricots","slot":"snack","kcal":180,"protein_g":3,"carb_g":40,"fat_g":1,"diet":"vegan","contains":[],"tags":["fruit","sweet","light","cold"]},{"id":"S05","name":"Boiled egg with cucumber","slot":"snack","kcal":105,"protein_g":8,"carb_g":2,"fat_g":7,"diet":"veg","contains":["egg"],"tags":["egg","light","cold"]},{"id":"S06","name":"Whole-grain crackers with white cheese","slot":"snack","kcal":195,"protein_g":9,"carb_g":20,"fat_g":9,"diet":"veg","contains":["gluten","lactose"],"tags":["dairy","grain","cold"]},{"id":"S07","name":"Spicy roasted chickpeas","slot":"snack","kcal":185,"protein_g":9,"carb_g":28,"fat_g":4,"diet":"vegan","contains":[],"tags":["legume","spicy"]},{"id":"S08","name":"Mixed walnuts and hazelnuts","slot":"snack","kcal":210,"protein_g":6,"carb_g":6,"fat_g":18,"diet":"vegan","contains":["nuts"],"tags":["nuts_seeds"]},{"id":"S09","name":"Orange with pumpkin seeds","slot":"snack","kcal":145,"protein_g":5,"carb_g":16,"fat_g":7,"diet":"vegan","contains":[],"tags":["fruit","nuts_seeds","sweet","light","cold"]},{"id":"S10","name":"Rice cakes with avocado","slot":"snack","kcal":190,"protein_g":3,"carb_g":22,"fat_g":10,"diet":"vegan","contains":[],"tags":["grain","vegetable","light"]},{"id":"S11","name":"Kefir smoothie with berries","slot":"snack","kcal":180,"protein_g":8,"carb_g":26,"fat_g":5,"diet":"veg","contains":["lactose"],"tags":["dairy","fruit","sweet","cold"]},{"id":"S12","name":"Oat and date energy bar","slot":"snack","kcal":220,"protein_g":5,"carb_g":34,"fat_g":7,"diet":"vegan","contains":["gluten"],"tags":["grain","fruit","sweet"]}]};
+var TAGS = CATALOGUE.tags, MEALS = CATALOGUE.meals;
+var SLOTS = ['breakfast', 'lunch', 'snack', 'dinner'];
+var SHARE = { breakfast: 0.25, lunch: 0.30, snack: 0.10, dinner: 0.35 };   /* share of the daily target per meal slot */
+var ACTIVITY_BASE = 1.2;          /* little daily activity; planned workouts are added separately */
+var WORKOUT_CREDIT = 0.5;         /* only half of the predicted workout burn is added to the food target (overestimates are the costly error) */
+var GOAL_ADJ = { maintain: 0, lose_slow: -300, lose: -500, gain: 250 };
+var FLOOR = { female: 1200, male: 1500 };
+var MAX_DEFICIT = 500;
+var FIT_W = 1.0, PORTION_W = 0.4;   /* penalties for missing the slot's calories and for unusual portion sizes */
+var BALANCE_W = 2;                /* penalty weight for meals whose macro shares fall outside the usual ranges */
+var Q_MIN = 10, Q_MAX = 40;       /* portion multiplier in steps of 0.05: 0.50 to 2.00 */
+
+function bmr(p) { return 10 * p.weight_kg + 6.25 * p.height_cm - 5 * p.age + (p.sex === 'male' ? 5 : -161); }   /* Mifflin-St Jeor */
+function bmi(p) { var h = p.height_cm / 100; return p.weight_kg / (h * h); }
+
+/* Daily food target. workoutPerDay = predicted workout burn per day (kcal), 0 if the user does not include it. */
+function energyTarget(p, goal, workoutPerDay, custom) {
+  var b = bmr(p), base = b * ACTIVITY_BASE, wk = WORKOUT_CREDIT * workoutPerDay, adj = GOAL_ADJ[goal];
+  var need = base + wk, raw = need + adj, floor = FLOOR[p.sex], t = raw, floored = false;
+  if (custom != null) { t = custom; }
+  else if (raw < floor) { t = floor; floored = true; }
+  return { bmr: b, base: base, workout: wk, adj: adj, need: need, raw: raw, floor: floor, floored: floored, target: Math.round(t / 10) * 10 };
+}
+
+/* Safety rules. Returns {blocks:[{code,msg}], warns:[{code,msg}]}. A block means: no plan is made. */
+function safety(p, goal, flags, workoutPerDay, custom) {
+  var blocks = [], warns = [], f = flags || {};
+  var B = function (c, m) { blocks.push({ code: c, msg: m }); }, W = function (c, m) { warns.push({ code: c, msg: m }); };
+  if (p.age < 18) B('U1', 'This tool is for adults (18 or older). Please talk to a doctor or dietitian about food for children and teenagers.');
+  if (p.age > 65) B('U2', 'This tool is meant for healthy adults aged 18 to 65. At older ages a doctor or dietitian should plan meals.');
+  if (f.pregnant) B('U3', 'Pregnancy and breastfeeding change energy and nutrient needs. A doctor or dietitian should plan your meals, so no plan is made.');
+  if (f.diabetes) B('U4', 'With diabetes, meals have to be matched to medication and blood-sugar monitoring. A doctor or dietitian should plan them, so no plan is made.');
+  if (f.kidney) B('U5', 'With kidney disease, protein, salt, potassium and fluids need medical advice. No plan is made.');
+  if (f.ed) B('U6', 'Calorie targets and meal plans can be harmful after an eating disorder. Please work with your doctor or a specialist, so no plan is made.');
+  var q = bmi(p);
+  if (q < 16) B('U8', 'Your body mass index (' + q.toFixed(1) + ') is very low. Please see a doctor before changing how you eat. No plan is made.');
+  else if (q < 18.5 && (goal === 'lose' || goal === 'lose_slow')) B('U7', 'Your body mass index (' + q.toFixed(1) + ') is below 18.5, so a weight-loss goal conflicts with a healthy weight. Choose maintain or gain, or talk to a doctor.');
+  var e = energyTarget(p, goal, workoutPerDay, null);
+  if (custom != null) {
+    if (custom < FLOOR[p.sex]) B('U9', 'A daily target of ' + custom + ' kcal is below the minimum this tool will plan (' + FLOOR[p.sex] + ' kcal for your profile). Eating that little without medical supervision is unsafe.');
+    else if (custom < e.need - MAX_DEFICIT) B('U10', 'A daily target of ' + custom + ' kcal is more than ' + MAX_DEFICIT + ' kcal below your estimated need (about ' + Math.round(e.need) + ' kcal). Losing weight that fast is not recommended without a doctor.');
+    else if (custom > e.need + 1000) W('W6', 'A daily target of ' + custom + ' kcal is more than 1,000 kcal above your estimated need (about ' + Math.round(e.need) + ' kcal).');
+  }
+  if (f.hypo) W('W1', 'You reported low blood sugar. This tool never skips meals (3 meals and a snack every day), but a doctor should decide what is right for you. Do not skip meals.');
+  if (f.thyroid) W('W2', 'You reported a thyroid condition. Energy needs can differ from the formula used here. Check your targets with your doctor.');
+  if (e.floored && custom == null) W('W3', 'Your goal would give ' + Math.round(e.raw) + ' kcal a day. The plan uses ' + e.floor + ' kcal, the lowest this tool plans for your profile.');
+  if (q >= 18.5 && q < 20 && (goal === 'lose' || goal === 'lose_slow')) W('W4', 'Your body mass index (' + q.toFixed(1) + ') is already at the lean end. Check with a doctor whether weight loss is needed.');
+  if (q >= 30 && goal === 'gain') W('W5', 'Your body mass index (' + q.toFixed(1) + ') is 30 or above, so a weight-gain goal may conflict with your health. Talk to a doctor or dietitian.');
+  return { blocks: blocks, warns: warns, bmi: q, energy: e };
+}
+
+/* Is a meal compatible with the diet and exclusions? diet: 'any' | 'veg' | 'vegan'; excl: {gluten,lactose,nuts,egg} booleans */
+function allowed(m, diet, excl) {
+  if (diet === 'vegan' && m.diet !== 'vegan') return false;
+  if (diet === 'veg' && m.diet === 'omni') return false;
+  for (var i = 0; i < m.contains.length; i++) if (excl && excl[m.contains[i]]) return false;
+  return true;
+}
+function pool(diet, excl, banned) {
+  var out = {}; SLOTS.forEach(function (s) { out[s] = []; });
+  MEALS.forEach(function (m) { if (allowed(m, diet, excl) && !(banned && banned[m.id])) out[m.slot].push(m); });
+  return out;
+}
+function mealVec(m) { return TAGS.map(function (t) { return m.tags.indexOf(t) >= 0 ? 1 : 0; }); }
+function cosine(a, b) {
+  var d = 0, na = 0, nb = 0;
+  for (var i = 0; i < a.length; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+  return (na > 0 && nb > 0) ? d / (Math.sqrt(na) * Math.sqrt(nb)) : 0;
+}
+/* distance of a meal's energy shares from the usual ranges: carbohydrate 45-65 %, fat 20-35 %, protein at least 18 % */
+function macroDev(m) {
+  var pk = 4 * m.protein_g, ck = 4 * m.carb_g, fk = 9 * m.fat_g, t = pk + ck + fk, ps = pk / t, cs = ck / t, fs = fk / t;
+  return Math.max(0, 0.45 - cs) + Math.max(0, cs - 0.65) + Math.max(0, 0.20 - fs) + Math.max(0, fs - 0.35) + Math.max(0, 0.18 - ps);
+}
+function portion(m, slotT) { var q = Math.floor(slotT / m.kcal * 20 + 0.5); return Math.min(Q_MAX, Math.max(Q_MIN, q)); }
+
+/* Weekly plan. opts: {target, taste (array over TAGS), diet, excl, banned:{id:true}, locked:{"day|slot": id}}.
+   Returns {days:[{slots:[{slot, id, q20}]}], empty: [slots with no compatible meal]} */
+function planWeek(o) {
+  var P = pool(o.diet, o.excl, o.banned), empty = [], byId = {};
+  MEALS.forEach(function (m) { byId[m.id] = m; });
+  SLOTS.forEach(function (s) { if (!P[s].length) empty.push(s); });
+  if (empty.length) return { days: [], empty: empty };
+  var uses = {}, locked = o.locked || {};
+  Object.keys(locked).forEach(function (k) { uses[locked[k]] = (uses[locked[k]] || 0) + 1; });
+  var maxRep = {}; SLOTS.forEach(function (s) { maxRep[s] = Math.max(2, Math.ceil(7 / P[s].length)); });
+  var prev = {}, days = [];
+  for (var d = 0; d < 7; d++) {
+    var row = [];
+    SLOTS.forEach(function (s) {
+      var slotT = o.target * SHARE[s], key = d + '|' + s, pick = null;
+      if (locked[key] && byId[locked[key]]) { pick = byId[locked[key]]; }
+      else {
+        var best = -1e9;
+        P[s].forEach(function (m) {
+          var q = portion(m, slotT), fit = Math.abs(q / 20 * m.kcal - slotT) / slotT;
+          var sc = cosine(o.taste, mealVec(m)) - BALANCE_W * macroDev(m) - FIT_W * fit - PORTION_W * Math.abs(q / 20 - 1) - 0.12 * (uses[m.id] || 0) - (prev[s] === m.id ? 0.5 : 0) - ((uses[m.id] || 0) >= maxRep[s] ? 10 : 0);
+          if (sc > best) { best = sc; pick = m; }
+        });
+        uses[pick.id] = (uses[pick.id] || 0) + 1;
+      }
+      prev[s] = pick.id;
+      row.push({ slot: s, id: pick.id, q20: portion(pick, slotT) });
+    });
+    days.push({ slots: row });
+  }
+  return { days: days, empty: [] };
+}
+function dayTotals(day) {
+  var byId = {}; MEALS.forEach(function (m) { byId[m.id] = m; });
+  var t = { kcal: 0, p: 0, c: 0, f: 0 };
+  day.slots.forEach(function (x) { var m = byId[x.id], q = x.q20 / 20; t.kcal += q * m.kcal; t.p += q * m.protein_g; t.c += q * m.carb_g; t.f += q * m.fat_g; });
+  return t;
+}
+/* Expert-rule checks on a finished day: kcal within 5 % of target, protein >= 0.8 g/kg, macro shares inside the usual ranges */
+function dayChecks(t, target, weight) {
+  var pk = 4 * t.p, ck = 4 * t.c, fk = 9 * t.f, tot = pk + ck + fk;
+  var ps = pk / tot, cs = ck / tot, fs = fk / tot;
+  return { kcal: Math.abs(t.kcal - target) <= 0.05 * target, protein: t.p >= 0.8 * weight,
+           macros: ps >= 0.10 && ps <= 0.35 && cs >= 0.45 && cs <= 0.65 && fs >= 0.20 && fs <= 0.35 };
+}
+function tasteFromTags(list) { return TAGS.map(function (t) { return list.indexOf(t) >= 0 ? 1 : 0; }); }
+function feedback(taste, m, liked) {          /* like: +0.25 x meal tags; dislike: -0.25 x meal tags */
+  var v = mealVec(m), w = liked ? 0.25 : -0.25;
+  return taste.map(function (x, i) { return x + w * v[i]; });
+}
+function why(taste, m) {
+  var hits = [];
+  TAGS.forEach(function (t, i) { if (taste[i] > 0 && m.tags.indexOf(t) >= 0) hits.push({ t: t, w: taste[i] }); });
+  hits.sort(function (a, b) { return b.w - a.w; });
+  return hits.slice(0, 3).map(function (h) { return h.t.replace('_', ' & '); });
+}
+var __nexports = { TAGS: TAGS, MEALS: MEALS, SLOTS: SLOTS, SHARE: SHARE, bmr: bmr, bmi: bmi, energyTarget: energyTarget, safety: safety, allowed: allowed, pool: pool, mealVec: mealVec, cosine: cosine, macroDev: macroDev, BALANCE_W: BALANCE_W, planWeek: planWeek, dayTotals: dayTotals, dayChecks: dayChecks, tasteFromTags: tasteFromTags, feedback: feedback, why: why, FLOOR: FLOOR, GOAL_ADJ: GOAL_ADJ, ACTIVITY_BASE: ACTIVITY_BASE, WORKOUT_CREDIT: WORKOUT_CREDIT };
+if (typeof module !== 'undefined') { module.exports = {}; for (var k in __wexports) module.exports[k] = __wexports[k]; for (var k2 in __nexports) module.exports[k2] = __nexports[k2]; }
 
 /* ============ INTERFACE ============ */
 if (typeof document !== 'undefined') (function () {
@@ -370,7 +621,166 @@ if (typeof document !== 'undefined') (function () {
   }
 
   drawRows(); goalHelp();
-  if (typeof window !== 'undefined') window.__app = { predict: predict, plan: plan };
+  function weeklyTotal() { var t = 0; if (!person) return 0; sessions.forEach(function (x) { if (x.status !== 'skipped' && x.mins) t += predict(person, x.type, x.mins); }); return t; }
+  window.__app = { predict: predict, plan: plan };
+  window.__workout = { weekly: weeklyTotal };
+})();
+
+/* ============ MEALS INTERFACE ============ */
+if (typeof document !== 'undefined') (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var N = { energyTarget: energyTarget, safety: safety, planWeek: planWeek, dayTotals: dayTotals, dayChecks: dayChecks, feedback: feedback, why: why, tasteFromTags: tasteFromTags, pool: pool };
+  var SLOT_LABEL = { breakfast: 'Breakfast', lunch: 'Lunch', snack: 'Snack', dinner: 'Dinner' };
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var TAG_LABEL = { turkish: 'Turkish', mediterranean: 'Mediterranean', international: 'International', egg: 'Egg', legume: 'Legumes', poultry: 'Poultry', fish: 'Fish', redmeat: 'Red meat', dairy: 'Dairy', nuts_seeds: 'Nuts & seeds', grain: 'Grains', fruit: 'Fruit', vegetable: 'Vegetables', hearty: 'Hearty', light: 'Light', spicy: 'Spicy', sweet: 'Sweet', warm: 'Warm', cold: 'Cold' };
+  var byId = {}; MEALS.forEach(function (m) { byId[m.id] = m; });
+  var goal = 'maintain', diet = 'any', excl = { gluten: false, lactose: false, nuts: false, egg: false }, picked = [];
+  var S = null;       /* plan state */
+  var DIETS = { any: 'Anything', veg: 'Vegetarian', vegan: 'Vegan' };
+
+  function pressGroup(boxId, onPick) {
+    var btns = [].slice.call($(boxId).querySelectorAll('button'));
+    btns.forEach(function (b) { b.onclick = function () { onPick(b.dataset.v); btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === b.dataset.v)); }); }; });
+  }
+  pressGroup('goal-chips', function (v) { goal = v; });
+  pressGroup('diet-chips', function (v) { diet = v; });
+  [].forEach.call($('excl-chips').querySelectorAll('button'), function (b) {
+    b.onclick = function () { excl[b.dataset.v] = !excl[b.dataset.v]; b.setAttribute('aria-pressed', String(excl[b.dataset.v])); };
+  });
+  TAGS.forEach(function (t) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = TAG_LABEL[t]; b.setAttribute('aria-pressed', 'false'); b.dataset.v = t;
+    b.onclick = function () { var i = picked.indexOf(t); if (i >= 0) picked.splice(i, 1); else picked.push(t); b.setAttribute('aria-pressed', String(i < 0)); };
+    $('taste-chips').appendChild(b);
+  });
+
+  function workoutPerDay() { var w = window.__workout ? window.__workout.weekly() : 0; return w / 7; }
+  function syncWorkoutBox() {
+    var w = workoutPerDay(), cb = $('use-workout');
+    if (w > 0) { cb.disabled = false; $('wk-help').textContent = 'Your workout plan burns about ' + Math.round(w) + ' kcal a day on average (estimate). Only half of it is added to your food target, because the estimate can be too high.'; }
+    else { cb.checked = false; cb.disabled = true; $('wk-help').textContent = 'Make a workout plan first (Workout tab) to include it here.'; }
+  }
+  window.syncWorkoutBox = syncWorkoutBox;
+
+  function showErrs(list) { var e = $('n-err'); if (list && list.length) { e.innerHTML = ''; list.forEach(function (t) { var p = document.createElement('p'); p.style.margin = '0 0 6px'; p.textContent = t; e.appendChild(p); }); e.classList.remove('hidden'); } else e.classList.add('hidden'); }
+
+  function readInputs() {
+    var age = parseFloat($('age').value), w = parseFloat($('weight').value), h = parseFloat($('height').value);
+    var sexv = $('sex-male').getAttribute('aria-pressed') === 'true' ? 'male' : 'female';
+    if (!(age >= 0)) return { error: 'Enter your age.' };
+    if (Math.floor(age) !== age) return { error: 'Age must be a whole number.' };
+    if (!(w >= 35 && w <= 200)) return { error: 'Weight must be between 35 and 200 kg.' };
+    if (!(h >= 120 && h <= 230)) return { error: 'Height must be between 120 and 230 cm.' };
+    return { p: { age: age, sex: sexv, weight_kg: w, height_cm: h } };
+  }
+
+  $('n-make').onclick = function () {
+    var r = readInputs(); if (r.error) return showErrs([r.error]);
+    var flags = { pregnant: $('f-pregnant').checked, diabetes: $('f-diabetes').checked, kidney: $('f-kidney').checked, ed: $('f-ed').checked, hypo: $('f-hypo').checked, thyroid: $('f-thyroid').checked };
+    var cv = $('custom').value.trim(), custom = null;
+    if (cv !== '') { custom = parseFloat(cv); if (!(custom > 0)) return showErrs(['Enter your own daily target as a number, or leave it empty.']); }
+    var wpd = $('use-workout').checked ? workoutPerDay() : 0;
+    var sf = N.safety(r.p, goal, flags, wpd, custom);
+    if (sf.blocks.length) return showErrs(sf.blocks.map(function (b) { return b.msg; }));
+    showErrs([]);
+    var e = N.energyTarget(r.p, goal, wpd, custom);
+    var taste = N.tasteFromTags(picked);
+    var pl = N.planWeek({ target: e.target, taste: taste, diet: diet, excl: excl, banned: {}, locked: {} });
+    if (pl.empty.length) return showErrs(['No ' + pl.empty.map(function (s) { return SLOT_LABEL[s].toLowerCase(); }).join(' or ') + ' in our catalogue fits your diet and exclusions. Relax one of them.']);
+    S = { p: r.p, goal: goal, diet: diet, excl: JSON.parse(JSON.stringify(excl)), flags: flags, e: e, custom: custom, wpd: wpd, warns: sf.warns, bmi: sf.bmi, taste: taste, banned: {}, locked: {}, plan: pl, prev: null, day: 0, msg: '' };
+    $('n1').classList.add('hidden'); $('n2').classList.remove('hidden'); render(); window.scrollTo(0, 0);
+  };
+  $('n-edit').onclick = function () { $('n2').classList.add('hidden'); $('n1').classList.remove('hidden'); syncWorkoutBox(); window.scrollTo(0, 0); };
+  $('n-reset').onclick = function () { S = null; $('n2').classList.add('hidden'); $('n1').classList.remove('hidden'); syncWorkoutBox(); window.scrollTo(0, 0); };
+
+  function replan(msg) {
+    var old = {}; S.plan.days.forEach(function (d, i) { d.slots.forEach(function (x) { old[i + '|' + x.slot] = x.id; }); });
+    var pl = N.planWeek({ target: S.e.target, taste: S.taste, diet: S.diet, excl: S.excl, banned: S.banned, locked: S.locked });
+    if (pl.empty.length) return false;
+    S.prev = old; S.plan = pl; S.msg = msg; return true;
+  }
+  function fb(d, slot, liked) {
+    var key = d + '|' + slot, id = S.plan.days[d].slots.filter(function (x) { return x.slot === slot; })[0].id, m = byId[id];
+    var snap = JSON.stringify([S.taste, S.banned, S.locked]), plan0 = S.plan;
+    if (liked) { S.locked[key] = id; S.taste = N.feedback(S.taste, m, true); }
+    else { S.banned[id] = true; delete S.locked[key]; S.taste = N.feedback(S.taste, m, false); }
+    if (!replan(liked ? 'Kept "' + m.name + '". Your taste profile now leans towards its tags.' : 'Removed "' + m.name + '" from the whole week. Meals like it now rank lower.')) {
+      var s = JSON.parse(snap); S.taste = s[0]; S.banned = s[1]; S.locked = s[2]; S.plan = plan0;
+      S.msg = 'That was the last compatible ' + SLOT_LABEL[slot].toLowerCase() + ' for your diet, so it stays.';
+    }
+    render();
+  }
+
+  function kc(v) { return Math.round(v).toLocaleString('en-US'); }
+  function render() {
+    var e = S.e, p = S.p;
+    $('n-target').textContent = kc(e.target) + ' kcal';
+    var how;
+    if (S.custom != null) how = 'You set your own target. Your estimated need is about ' + kc(e.need) + ' kcal a day.';
+    else {
+      how = 'Resting need (Mifflin-St Jeor) ' + kc(e.bmr) + ' kcal × ' + ACTIVITY_BASE + ' = ' + kc(e.base) + '; ' + (S.wpd > 0 ? '+ ' + kc(e.workout) + ' (half of your workouts); ' : 'no workouts included; ') + (e.adj === 0 ? 'no goal adjustment' : (e.adj > 0 ? '+' : '−') + Math.abs(e.adj) + ' for your goal') + (e.floored ? '; raised to the minimum ' + e.floor : '') + '.';
+    }
+    $('n-how').textContent = how;
+    var tot = { kcal: 0, p: 0, c: 0, f: 0 }, okK = 0, okP = 0, okM = 0, dayTot = [];
+    S.plan.days.forEach(function (d) {
+      var t = N.dayTotals(d), c = N.dayChecks(t, e.target, p.weight_kg); dayTot.push({ t: t, c: c });
+      tot.kcal += t.kcal; tot.p += t.p; tot.c += t.c; tot.f += t.f; if (c.kcal) okK++; if (c.protein) okP++; if (c.macros) okM++;
+    });
+    $('n-avg').textContent = kc(tot.kcal / 7) + ' kcal';
+    $('n-prot').textContent = Math.round(tot.p / 7) + ' g (' + (tot.p / 7 / p.weight_kg).toFixed(1) + ' g/kg)';
+    var ck = $('n-checks'); ck.innerHTML = '';
+    [['Days within 5 % of your target', okK], ['Days with protein of at least 0.8 g per kg', okP], ['Days with carbohydrate, fat and protein shares in the usual ranges', okM]].forEach(function (x) {
+      var li = document.createElement('li'); li.textContent = (x[1] === 7 ? '✓ ' : '! ') + x[0] + ': ' + x[1] + ' of 7'; ck.appendChild(li);
+    });
+    var w = $('n-warn'), ws = S.warns.map(function (x) { return x.msg; });
+    if (S.bmi) ws.push('Body mass index ' + S.bmi.toFixed(1) + ' (a rough screening number, not a diagnosis).');
+    var shortTarget = dayTot.some(function (x) { return !x.c.kcal; });
+    if (shortTarget) ws.push('Some days miss your target by more than 5 %: with portions limited to 0.5–2× of our catalogue meals, very low or very high targets cannot always be met.');
+    var P = N.pool(S.diet, S.excl, S.banned), few = SLOT_LABEL && Object.keys(P).filter(function (s) { return P[s].length < 3; });
+    if (few.length) ws.push('Limited variety: fewer than 3 ' + few.map(function (s) { return SLOT_LABEL[s].toLowerCase(); }).join(', ') + ' options fit your diet and exclusions, so meals repeat.');
+    if (ws.length) { w.innerHTML = ''; ws.forEach(function (t) { var d = document.createElement('div'); d.style.margin = '0 0 4px'; d.textContent = t; w.appendChild(d); }); w.classList.remove('hidden'); } else w.classList.add('hidden');
+    $('n-msg').textContent = S.msg || ''; $('n-msg').classList.toggle('hidden', !S.msg);
+
+    var bar = $('daybar'); bar.innerHTML = '';
+    DAYS.forEach(function (n, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', String(i === S.day)); b.onclick = function () { S.day = i; render(); }; bar.appendChild(b); });
+    var box = $('meals'); box.innerHTML = '';
+    var day = S.plan.days[S.day], dt = dayTot[S.day];
+    day.slots.forEach(function (x) {
+      var m = byId[x.id], q = x.q20 / 20, key = S.day + '|' + x.slot;
+      var c = document.createElement('div'); c.className = 'card';
+      var h = '<div class="muted" style="font-size:.8rem">' + SLOT_LABEL[x.slot] + (S.locked[key] ? ' <span class="pill">kept</span>' : '') + '</div>';
+      h += '<div style="font-weight:700">' + m.name + '</div>';
+      h += '<div>' + kc(q * m.kcal) + ' kcal <span class="muted">· portion ×' + q.toFixed(2) + ' · P ' + Math.round(q * m.protein_g) + ' g · C ' + Math.round(q * m.carb_g) + ' g · F ' + Math.round(q * m.fat_g) + ' g</span></div>';
+      var wy = N.why(S.taste, m), anyTaste = S.taste.some(function (x) { return x > 0; });
+      var anyExcl = Object.keys(S.excl).some(function (k) { return S.excl[k]; });
+      var parts = [];
+      if (wy.length) parts.push('matches your taste for ' + wy.join(', '));
+      else if (!anyTaste) parts.push('no tastes picked yet, so chosen for balance and calories');
+      if (S.diet !== 'any' || anyExcl) parts.push('fits your ' + (S.diet === 'any' ? 'exclusions' : DIETS[S.diet].toLowerCase() + ' diet' + (anyExcl ? ' and exclusions' : '')));
+      parts.push('portion sized to about ' + Math.round(100 * SHARE[x.slot]) + ' % of your daily target');
+      h += '<div class="muted" style="font-size:.85rem">Why: ' + parts.join('; ') + '.</div>';
+      if (S.prev && S.prev[key] && S.prev[key] !== x.id) h += '<div class="changed">Updated: was ' + byId[S.prev[key]].name + '</div>';
+      c.innerHTML = h;
+      var act = document.createElement('div'); act.className = 'actions';
+      var lk = document.createElement('button'); lk.type = 'button'; lk.className = 'small-btn primary'; lk.textContent = '👍 Keep'; lk.onclick = function () { fb(S.day, x.slot, true); };
+      var dl = document.createElement('button'); dl.type = 'button'; dl.className = 'small-btn'; dl.textContent = '👎 Not for me'; dl.onclick = function () { fb(S.day, x.slot, false); };
+      act.appendChild(lk); act.appendChild(dl); c.appendChild(act); box.appendChild(c);
+    });
+    $('n-day').textContent = DAYS[S.day] + ': ' + kc(dt.t.kcal) + ' kcal · P ' + Math.round(dt.t.p) + ' g · C ' + Math.round(dt.t.c) + ' g · F ' + Math.round(dt.t.f) + ' g';
+  }
+  syncWorkoutBox();
+  window.__meals = { state: function () { return S; } };
+})();
+
+/* tabs */
+if (typeof document !== 'undefined') (function () {
+  var w = document.getElementById('tab-w'), n = document.getElementById('tab-n');
+  function show(which) {
+    w.setAttribute('aria-selected', String(which === 'w')); n.setAttribute('aria-selected', String(which === 'n'));
+    document.getElementById('pane-w').classList.toggle('hidden', which !== 'w');
+    document.getElementById('pane-n').classList.toggle('hidden', which !== 'n');
+    if (which === 'n' && window.syncWorkoutBox) window.syncWorkoutBox();
+  }
+  w.onclick = function () { show('w'); }; n.onclick = function () { show('n'); };
 })();
 </script>
 </body>

@@ -1,0 +1,51 @@
+meal_id,name,slot,kcal,protein_g,carb_g,fat_g,diet,contains_gluten,contains_lactose,contains_nuts,contains_egg,tag_turkish,tag_mediterranean,tag_international,tag_egg,tag_legume,tag_poultry,tag_fish,tag_redmeat,tag_dairy,tag_nuts_seeds,tag_grain,tag_fruit,tag_vegetable,tag_hearty,tag_light,tag_spicy,tag_sweet,tag_warm,tag_cold
+B01,"Menemen (eggs, tomato, pepper) with whole-wheat bread",breakfast,420,19,34,23,veg,1,0,0,1,1,0,0,1,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0
+B02,Overnight oats with banana and walnuts,breakfast,440,14,58,17,veg,1,1,1,0,0,0,1,0,0,0,0,0,1,1,1,1,0,0,0,0,1,0,1
+B03,Greek yogurt with honey and berries,breakfast,250,17,32,6,veg,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0,1,0,1,0,1
+B04,Avocado and tomato on whole-grain toast,breakfast,340,9,38,17,vegan,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0
+B05,Scrambled eggs with spinach and feta,breakfast,345,22,6,26,veg,0,1,0,1,0,1,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0
+B06,Peanut butter and banana toast,breakfast,405,13,52,16,vegan,1,0,1,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,1,0,0
+B07,"Turkish breakfast plate (cheese, olives, egg, vegetables, bread)",breakfast,475,22,34,28,veg,1,1,0,1,1,0,0,1,0,0,0,0,1,0,1,0,1,1,0,0,0,0,1
+B08,Chia pudding with almond milk and mango,breakfast,295,8,36,13,vegan,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1
+B09,Vegetable omelette,breakfast,300,20,8,21,veg,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0
+B10,Oatmeal with apple and cinnamon,breakfast,315,9,58,5,vegan,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,1,1,0
+B11,Cottage cheese with cucumber and whole-grain crackers,breakfast,265,20,24,10,veg,1,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,0,0,0,1
+B12,Spinach and cheese gozleme,breakfast,515,15,60,24,veg,1,1,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,1,0
+B13,Tofu scramble with peppers,breakfast,275,20,8,18,vegan,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,1,0,1,0
+B14,Fruit and pumpkin-seed bowl,breakfast,265,6,42,8,vegan,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1
+L01,Grilled chicken salad with chickpeas,lunch,515,40,30,26,omni,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0,1,0,1,0,0,0,1
+L02,Lentil soup with whole-wheat bread,lunch,425,22,62,10,vegan,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,1,0
+L03,Bulgur pilaf with chickpeas and vegetables,lunch,550,20,95,10,vegan,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,1,1,0,0,0,1,0
+L04,Tuna and white bean salad,lunch,425,34,32,18,omni,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,1,0,1,0,0,0,1
+L05,Chicken wrap with vegetables and yogurt sauce,lunch,550,36,52,22,omni,1,1,0,0,0,0,1,0,0,1,0,0,1,0,1,0,1,0,0,0,0,1,0
+L06,Olive-oil stuffed peppers with rice,lunch,385,7,58,14,vegan,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,1
+L07,Whole-wheat pasta with tomato sauce and vegetables,lunch,520,18,92,9,vegan,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0
+L08,Beef and vegetable stew with rice,lunch,615,35,60,26,omni,0,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0,1,1,0,0,0,1,0
+L09,Quinoa bowl with roasted vegetables and hummus,lunch,540,20,70,20,vegan,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,1,0,1,0,0,1,0
+L10,Falafel plate with salad and tahini,lunch,600,22,65,28,vegan,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,1,0,1,0,1,0
+L11,Cheese and spinach borek with salad,lunch,590,20,55,32,veg,1,1,0,1,1,0,0,1,0,0,0,0,1,0,1,0,1,1,0,0,0,1,0
+L12,Chickpea and tomato stew with rice,lunch,545,19,88,13,vegan,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,1,0
+D01,Baked salmon with roasted potatoes and broccoli,dinner,610,38,42,32,omni,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,1,0
+D02,Chicken stir-fry with vegetables and rice,dinner,570,42,65,16,omni,1,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,1,0,0,1,0,1,0
+D03,Lentil and vegetable curry with rice,dinner,575,22,95,12,vegan,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,0,1,0,1,0
+D04,Grilled meatballs (kofte) with bulgur and salad,dinner,660,38,60,30,omni,1,0,0,1,1,0,0,0,0,0,0,1,0,0,1,0,1,1,0,0,0,1,0
+D05,Eggplant and lentil bake,dinner,455,16,48,22,vegan,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+D06,Baked chicken breast with sweet potato and salad,dinner,525,45,50,16,omni,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,1,0,0,1,0
+D07,Spaghetti with tomato-basil sauce and parmesan,dinner,630,24,98,16,veg,1,1,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,1,0,0,0,1,0
+D08,Tofu and vegetable stir-fry with rice,dinner,510,26,70,14,vegan,1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,0,0,1,0,1,0
+D09,Stuffed zucchini with minced meat and yogurt,dinner,510,32,32,28,omni,0,1,0,0,1,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0,1,0
+D10,Grilled sea bass with arugula salad,dinner,450,42,12,26,omni,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,1,0
+D11,White bean stew with olive oil and rice,dinner,620,28,95,14,vegan,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,1,0
+D12,Vegetable pizza on a whole-wheat base,dinner,685,28,85,26,veg,1,1,0,0,0,0,1,0,0,0,0,0,1,0,1,0,1,1,0,0,0,1,0
+S01,Apple with almonds,snack,200,5,27,8,vegan,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1
+S02,Plain yogurt with cinnamon,snack,110,8,10,4,veg,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,0,1
+S03,Carrot and cucumber sticks with hummus,snack,150,6,16,7,vegan,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,1
+S04,Banana with dried apricots,snack,180,3,40,1,vegan,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,1
+S05,Boiled egg with cucumber,snack,105,8,2,7,veg,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1
+S06,Whole-grain crackers with white cheese,snack,195,9,20,9,veg,1,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1
+S07,Spicy roasted chickpeas,snack,185,9,28,4,vegan,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+S08,Mixed walnuts and hazelnuts,snack,210,6,6,18,vegan,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+S09,Orange with pumpkin seeds,snack,145,5,16,7,vegan,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1
+S10,Rice cakes with avocado,snack,190,3,22,10,vegan,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0
+S11,Kefir smoothie with berries,snack,180,8,26,5,veg,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,1
+S12,Oat and date energy bar,snack,220,5,34,7,vegan,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0
